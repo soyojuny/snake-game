@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f1ea;
+  --panel: #fffdf7;
+  --line: #d8d0c2;
+  --text: #1d1b18;
+  --muted: #6f675d;
+  --snake: #2d6a4f;
+  --snake-head: #1b4332;
+  --food: #bc4749;
+  --button: #efe7d9;
+  --button-active: #dfd4c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  background: linear-gradient(180deg, #f7f5ee 0%, var(--bg) 100%);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-card {
+  width: min(100%, 540px);
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(29, 27, 24, 0.08);
+}
+
+.status-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.value {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+}
+
+.restart-button,
+.controls button {
+  border: 1px solid var(--line);
+  background: var(--button);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.restart-button:active,
+.controls button:active {
+  background: var(--button-active);
+}
+
+.board-wrap {
+  position: relative;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  background: var(--line);
+  border-radius: 14px;
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: #f6f1e7;
+  border-radius: 4px;
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.head {
+  background: var(--snake-head);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.78);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.controls {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .controls {
+    width: 280px;
+    margin: 16px auto 0;
+  }
+}
